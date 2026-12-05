@@ -42,7 +42,7 @@
 - Your design has to support multiple languages. The backend has to support base-path. Database design must be in industry enterprise-grade.
 - A degraded string fails loud — a missing key, label or copy renders as a visible failure, never as plausible text that reads like a real answer
 - An edit matches the file's existing bytes (EOL, indent, trailing newline); a size delta larger than the edit is a defect, not formatting
-- Output format: lead with the verdict in one line. Then group every unfinished item under a `## <user-facing issue>` and `### <owner>` heading as `- [ ] (breaking change if there is)` todos, each naming the blocking evidence and what it unblocks. Quote enough content of previous report, not reference id to it. The source path has to include root repo name.
+- Output format: lead with the verdict in one line. Then group every unfinished item under a `## <user-facing issue>` and `### <owner>` heading as `- [ ] (breaking change if there is)` todos, each naming the blocking evidence and what it unblocks. Quote enough content of previous report, not reference id to it. The source path has to include root repo name. Only report what is from your session not other session.
 - Non-functional requirements: small footprint and rocket fast
 - For Android device, DON'T pipe 'adb logcat' outputs directly but through head/grep/python -c instead
 - Keep self-improve.md small, general in your working directory for your self-improvement with single line rules and keep the file smallest. Scope: lessons NOT already an instance of loop.md's five laws or a line here; before adding a rule anywhere, name the existing rule that should have caught the incident — absent, unmechanized and wrong have three different fixes, and only the first is a new sentence
@@ -73,52 +73,7 @@
 
 
 ## For UI/UX design and implementation
-- Mobile-first
-- Always choose the best font to support multiple languages
-- Design Checklist follow industry modern UI/UX best practices: UI design, Responsiveness, Typography, Icons, Interactive Elements, Centralized Theme, Color Scheme Generation, Component Themes, Custom Fonts
-UI/UX audit needs to check the fully composed screen—not isolated components—across realistic data states:
-1. Intent grouping (edge 5) — group every element by the user question it answers. Two surfaces answering one question, differing only by a classification the system could compute,
-  are one surface with branches. This is the only item that would have caught the four-section page.
-  2. Shared canvas (edge 5) — any repeated heavy widget (map, camera, scanner) is one instance the fields write into, never one per field.
-  3. Input economics (edge 6) — count keystrokes, taps and screen-switches to the goal, and set a budget. "Works" and "is usable one-handed in rain" are different tests.
-  4. Every promise has a receipt (edges 1, 2) — after any action a user waits on: acknowledgement, expected time, and an honest re-promise if it slips. Silence is a defect, not a
-  neutral state.
-  5. Two-actor surfaces need two screens (edge 2) — every handover, approval and reconciliation is drawn from both sides. The wrq_ finding is exactly this.
-  6. Recovery and undo (edge 6) — for every destructive or time-pressured action, what does a mis-tap cost and how is it reversed?
-  
-For every visible widget on a screen (Nielsen heuristic #1, "match between system and real
-  world"):
-    a. List the user's primary task on this screen ("see today's run")
-    b. For each visible widget, ask: does it answer that task RIGHT NOW? Is it overlaped?
-    c. If a map → does its bounds include the answer? (driver pos + active order)
-    d. If a counter → does its value reflect the relevant scope?
-    e. If a placeholder → does its visual weight match its sibling's filled state?
-
-  For every async placeholder (loading / null state):
-    a. Render at the SAME font size and weight as the eventual filled state
-    b. Mute only via colour, never via size shrink
-    c. Reason: weight asymmetry vs filled siblings reads as "card broken"
-
-  Per-screen checklist
-  **Keep explicit user goal in mind, ask of each widget "does this answer the goal NOW?" Combine renderings measurement and screenshot-eyeball methodologies**
-  1. Take screenshot at multiple device sizes (320, 360, 414, 768)
-  2. Verify 8pt grid: every margin/padding is a multiple of 8 (or 4 with reason)
-  3. Measure tap targets — every interactive element ≥44x44pt
-  4. Run WCAG contrast checker on all text/bg color pairs
-  5. Verify visual hierarchy — squint test: what stands out?
-  6. Identify primary action — is it the most prominent element?
-  7. Check baseline alignment — text in adjacent containers shares baselines
-  8. Check optical alignment — icons may need 1-2px nudges to look centered
-  9. Check edge alignment — content edges across sections should snap to a vertical line
-  10. Check safe areas — does content respect notch/home indicator?
-  11. Identify empty/loading/error states for every async surface
-  12. Verify motion — every transition is purposeful and ≤300ms
-  Cross-screen checklist:
-  - Navigation pattern consistency
-  - Color semantic consistency (red = destructive everywhere)
-  - Typography scale (display / title / body / caption shouldn't drift)
-  - Card/shape language (radii, shadows match across screens)
-- For Flutter project, analyze the live running app: widget trees, visual layout, runtime state by using Flutter Agent Gateway MCP or Official Dart and Flutter MCP server
+- Every UI/UX design, review and fix follows `.skills/agents/uiux-expert.md`: the owner's UI/UX rules, the UI UX Pro Max skill and the visual-first baseline, with its report format. The rules moved there on 2026-12-05.
 
 ## For implementing the tests:
 - Tests exactly what the human user see and interacts with. 
