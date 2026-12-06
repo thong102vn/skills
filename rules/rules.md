@@ -45,7 +45,6 @@
 - Output format: lead with the verdict in one line. Then group every unfinished item under a `## <user-facing issue>` and `### <owner>` heading as `- [ ] (breaking change if there is)` todos, each naming the blocking evidence and what it unblocks. Quote enough content of previous report, not reference id to it. The source path has to include root repo name. Only report what is from your session not other session.
 - Non-functional requirements: small footprint and rocket fast
 - For Android device, DON'T pipe 'adb logcat' outputs directly but through head/grep/python -c instead
-- Keep self-improve.md small, general in your working directory for your self-improvement with single line rules and keep the file smallest. Scope: lessons NOT already an instance of loop.md's five laws or a line here; before adding a rule anywhere, name the existing rule that should have caught the incident — absent, unmechanized and wrong have three different fixes, and only the first is a new sentence
 
 ## For database design:
 - Schema-as-Code / Migrations, not in planning document file. 
