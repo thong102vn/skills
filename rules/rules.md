@@ -56,7 +56,7 @@
 - Implement once and reuse everywhere. Rename test: if swapping the business (shop → clinic → trucking) or the network (Zalo → Messenger) changes any kernel type, table, API, access rule or core UI string, the design is not generic. A domain word may appear only in an app's or adapter's declaration.
 — generalize from general to specific, in Clean Architecture separation
 - Firstly, understand source code structure for where are reusable core/foundation and shared packages
-- Every change runs on every platform the product ships on (macOS, Windows, Linux, web, mobile): a host capability built for one platform is an open gap owed on the others, handed to that platform's session with its brief in the same lap, never reported as done
+- Every change runs on every platform the product ships on (macOS, Windows, Linux, web, mobile): build it once in shared code, platform code only where the OS forces it; a part this session cannot build and verify itself is an open gap reported to the owner, never assigned to another session and never reported as done (owner 2026-12-11: never assign your task to another session)
 - Always follow the given plan or design documents: for anything you implement differ from the plan, think if your solution is better otherwise change back to plan's. Any implementation is differ from the plan, you have to summarize those at the end for user to review.
 - Don’t hardcode but dynamic first, generalize and standardize code and API implementation first and convention-over-configuration
 - Add short code comment todo if your code need to improve later: hardcoding, hand-curated list, deduplication,...etc
