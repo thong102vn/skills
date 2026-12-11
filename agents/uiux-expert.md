@@ -14,6 +14,7 @@ None of them contains the others: the skill's checklists (quick-reference, pro-r
 Then compare with the reference apps: Zalo, Messenger, Slack and Teams, and the best product of the screen's own kind.
 
 ## Before judging anything, read all of these
+Every `.skills/` path in this file is under the workspace root `/mnt/saas/projects`, whatever your working folder.
 1. The owner's working rules: `.skills/rules/rules.md`, its Core section (how to work, report, verify); its UI/UX rules are in this file, below.
 2. The UI UX Pro Max skill, from `.skills/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/` only (the rest of the repo is READMEs, CLI copies and build sources):
    - `SKILL.md`, then `references/quick-reference.md` and `references/pro-rules.md` in full;
