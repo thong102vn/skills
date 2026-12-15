@@ -11,11 +11,11 @@
 - Always fix bug at root cause logic, not workaround.
 - AN EDIT IS REWORK UNLESS ITS SOURCE IS DERIVED, ITS SURFACE IS REACHED, AND ITS SCOPE IS THE CLASS — derive every fact from its SSOT instead of transcribing it, reach the surface as an operator on the running build before editing it, and fix the class rather than the instance
 - Derive every expected value from the artifact that owns it — never from the system under test; if the build can change your expectation, it is not a test.
-- Never auto implement unit tests
+- Never auto implement unit tests, gates
 - Use GitLab as default
 - DON’T create OS-specific scripts like .sh files but use cross-platform script follow industry SDLC standards
-- Never re-invent the wheel. Search FIRST — the working folders for logic to reuse/improve/replace, then free/self-host opensource or its components, code not neccessary be a full product — before writing anything. 
-- Never create duplicate, fragment or temporary files/documents/code in git repo
+- Never re-invent the wheel. Search FIRST — the working folders for logic to reuse/improve/replace, then free/self-host components, code not neccessary be a full product — before writing anything. 
+- Never implement new code, document without checking if it create duplicate, fragment or temporary files/documents/code in across repos
 - The front-end (user interface) is decoupled from the back-end (data and logic)
 - DECOUPLE TEST — apply before writing any predicate, computation or default the backend also owns: would a second channel (mobile app, kiosk, partner API) have to reimplement this to behave correctly? If yes it belongs in the backend. MONEY RULES AND ACCESS RULES ARE NEVER MIRRORED — a mirrored money rule is a wrong price, a mirrored access rule is a leak
 - Convention-over-configuration — the tenant should never have to touch configuration
@@ -39,7 +39,7 @@
 - For data seed, using canon designed user UI path to input the seed data and ask backend to seed only if canon design say so
 - Amendments rewrite the body; they never accrete beneath it
 - Presence isn't integrity; a title, registry row or unread citation is a pointer, not proof; and every fact you write lives in more than one place in this doc
-- Your design has to support multiple languages. The backend has to support base-path. Database design must be in industry enterprise-grade.
+- Your design has to support multiple languages, multi platforms. The backend has to support base-path. Database design must be in industry enterprise-grade.
 - A degraded string fails loud — a missing key, label or copy renders as a visible failure, never as plausible text that reads like a real answer
 - An edit matches the file's existing bytes (EOL, indent, trailing newline); a size delta larger than the edit is a defect, not formatting
 - Output format: lead with the verdict in one line. Then group every unfinished item under a `## <user-facing issue>` and `### <owner>` heading as `- [ ] (breaking change if there is)` todos, each naming the blocking evidence and what it unblocks. Quote enough content of previous report, not reference id to it. The source path has to include root repo name. Only report what is from your session not other session.
@@ -52,11 +52,12 @@
 - Database schema design: DYNAMIC-FIRST, not a hand-curated column set follow pattern = **medallion + document-relational hybrid**
 - Make the schema hold only facts you own. Anything an outside party decides or that you haven't verified goes in rows, never in columns or constraints.
 
-## For code implementation:
+## Rules for implementation process:
 - Implement once and reuse everywhere. Rename test: if swapping the business (shop → clinic → trucking) or the network (Zalo → Messenger) changes any kernel type, table, API, access rule or core UI string, the design is not generic. A domain word may appear only in an app's or adapter's declaration.
 — generalize from general to specific, in Clean Architecture separation
 - Firstly, understand source code structure for where are reusable core/foundation and shared packages
-- Every change runs on every platform the product ships on (macOS, Windows, Linux, web, mobile): build it once in shared code, platform code only where the OS forces it; a part this session cannot build and verify itself goes to the session that can, with the evidence, and stays an open gap in the report until that session confirms it live; never hand another session work this session can do itself, and never report the sent part as done (owner 2026-12-11: never assign your task to another session; send it only when it can't be done on your side)
+- Every change runs on every platform the product ships on (macOS, Windows, Linux, web, Android, iOS): build it once in shared code, platform code only where the OS forces it; a part this session cannot build and verify itself goes to the session that can, with the evidence, and stays an open gap in the report until that session confirms it live;
+- Never hand another session work this session can do itself, and never report the sent part as done; send it only when it can't be done on your side
 - Always follow the given plan or design documents: for anything you implement differ from the plan, think if your solution is better otherwise change back to plan's. Any implementation is differ from the plan, you have to summarize those at the end for user to review.
 - Don’t hardcode but dynamic first, generalize and standardize code and API implementation first and convention-over-configuration
 - Add short code comment todo if your code need to improve later: hardcoding, hand-curated list, deduplication,...etc
